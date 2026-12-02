@@ -2,8 +2,7 @@
 
 install dependencies with
 
-```
-bash
+```bash
 requirements.txt
 ```
 
@@ -19,7 +18,6 @@ ensure that archive is in the same parent directory as the project repo
 
 move it to project root on mac
 
-```
-bash
+```bash
 mv archive STSCI4981-SPORTSANALYTICS-PROJECT/data
 ```

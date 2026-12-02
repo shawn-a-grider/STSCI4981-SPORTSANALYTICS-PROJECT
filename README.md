@@ -6,8 +6,14 @@ install dependencies with
 requirements.txt
 ```
 
-download nba play-by-play data from
+download nba play-by-play data 
 
+option 1:
+```bash
+python -c "import kagglehub, shutil; path = kagglehub.dataset_download('szymonjwiak/nba-play-by-play-data-1997-2023'); shutil.copytree(path, 'data/archive', dirs_exist_ok=True)"
+```
+
+option 2:
 ```
 https://www.kaggle.com/datasets/szymonjwiak/nba-play-by-play-data-1997-2023/data
 ```

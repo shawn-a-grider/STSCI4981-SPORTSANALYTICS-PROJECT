@@ -1,5 +1,12 @@
 # STSCI4981 PROJECT - NBA Lineup Markov Chains
 
+install dependencies with
+
+```
+bash
+requirements.txt
+```
+
 download nba play-by-play data from
 
 ```

@@ -14,5 +14,5 @@ move it to project root on mac
 
 ```
 bash
-mv archive STSCI4981-SPORTSANALYTICS-PROJECT
+mv archive STSCI4981-SPORTSANALYTICS-PROJECT/data
 ```

@@ -1,5 +1,4 @@
 import sys
-from turtle import pd
 from pyprojroot import here
 sys.path.append(str(here()))
 from data.create_parquet import load_season

@@ -3,7 +3,7 @@
 install dependencies with
 
 ```bash
-requirements.txt
+pip install requirements.txt
 ```
 
 download nba play-by-play data 

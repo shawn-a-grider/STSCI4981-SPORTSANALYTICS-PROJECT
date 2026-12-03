@@ -1,15 +1,16 @@
-from get_data import parquet_clean_data
+from .get_data import parquet_clean_data
 from pathlib import Path
 import pandas as pd
 
-
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 def load_season(
-    year: int,
-    raw_dir: str = "data/archive",
-    clean_dir: str = "data/cleaned",
-    auto_reclean: bool = False,
+    year: int, 
+    raw_dir: str | Path = PROJECT_ROOT / "data/archive", 
+    clean_dir: str | Path = PROJECT_ROOT / "data/cleaned", 
+    auto_reclean: bool = False
 ) -> pd.DataFrame:
+
     raw_folder = Path(raw_dir)
     clean_folder = Path(clean_dir)
     clean_folder.mkdir(parents=True, exist_ok=True)

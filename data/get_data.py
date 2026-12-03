@@ -13,8 +13,8 @@ def clean_states(path: str) -> pd.DataFrame:
 
     df = get_data(path)
 
-    make = ["made_shot", "2pt", "3pt"]
-    miss = ["missed_shot", "heave", "block"]
+    make = ["made_shot", "2pt", "3pt", "made shot"]
+    miss = ["missed_shot", "heave", "block", "missed shot"]
     turnover = ["turnover", "steal"]
     freethrow = ["freethrow", "free throw"]
     stoppage = ["timeout", "substitution", "instant replay", "period", "ejection", "game"]
@@ -190,7 +190,8 @@ def group_and_label(path):
     df = add_pts_column(path)
 
     def define_action(df):
-        df["actor"] = np.where(df["team"] == df["team1"], "T1", "T2")
+        df["actor"] = np.select([df["team"] == df["team1"], df["team"] == df["team2"]], ["T1", "T2"], default="NEUTRAL")
+
         df["core_state"] = df["actor"] + "_" + df["base_state"]
 
         return df

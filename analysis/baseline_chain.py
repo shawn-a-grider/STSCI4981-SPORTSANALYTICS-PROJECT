@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 
 
-def make_team_markov_chain(df, team_abbr, return_counts: bool = False) :
+def make_team_markov_chain(df, team_abbr, return_counts: bool = False):
 
     def prepare_df(df):
 

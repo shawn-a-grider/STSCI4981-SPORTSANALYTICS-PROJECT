@@ -1,8 +1,10 @@
 # STSCI4981 PROJECT - NBA Lineup Markov Chains
 
-install dependencies with
+clone repo and install dependencies with
 
 ```bash
+git clone https://github.com/shawn-a-grider/STSCI4981-SPORTSANALYTICS-PROJECT/tree/main
+cd STSCI4981-SPORTSANALYTICS-PROJECT
 pip install requirements.txt
 ```
 

@@ -4,3 +4,7 @@ archive/
 cleaned/
 *.csv
 *.parquet
+__pycache__/
+*.pyc
+saved_models/*
+!saved_models/.gitkeep

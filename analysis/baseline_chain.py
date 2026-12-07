@@ -6,6 +6,21 @@ import pandas as pd
 import numpy as np
 
 
+def normalize_state(state_series, is_t1):
+    parts = state_series.str.split("_", n=1)
+    prefix = parts.str[0]
+    action = parts.str[1]
+
+    new_prefix = np.where(
+        prefix == "NEUTRAL", "NEUTRAL",
+        np.where(
+            ((prefix == "T1") & is_t1) | ((prefix == "T2") & (~is_t1)),
+            "TEAM",
+            "OPP"
+        )
+    )
+    return pd.Series(new_prefix, index=state_series.index) + "_" + action
+
 def make_team_markov_chain(df, team_abbr, return_counts: bool = False):
 
     def prepare_df(df):
@@ -18,20 +33,6 @@ def make_team_markov_chain(df, team_abbr, return_counts: bool = False):
     
     team_df = prepare_df(df)
 
-    def normalize_state(state_series, is_t1):
-        parts = state_series.str.split("_", n=1)
-        prefix = parts.str[0]
-        action = parts.str[1]
-
-        new_prefix = np.where(
-            prefix == "NEUTRAL", "NEUTRAL",
-            np.where(
-                ((prefix == "T1") & is_t1) | ((prefix == "T2") & (~is_t1)),
-                "TEAM",
-                "OPP"
-            )
-        )
-        return pd.Series(new_prefix, index=state_series.index) + "_" + action
 
     is_target_t1 = team_df["team1"] == team_abbr
 
@@ -66,12 +67,12 @@ def compute_stationary_distribution(df, team):
     return stationary_distribution
 
 if __name__ == "__main__":
-    df = load_season(2026)
-    stationary_distribution = compute_stationary_distribution(df, "IND")
-    print("Stationary Distribution:")
-    print(stationary_distribution)
+
+    df = load_season(2016, auto_reclean=True)
 
     stationary_distribution = compute_stationary_distribution(df, "GSW")
     print("Stationary Distribution:")
     print(stationary_distribution)
 
+
+    

@@ -175,15 +175,33 @@ def lineups(path: str) -> pd.DataFrame:
     return df
 
 
-def add_pts_column(path):
 
+def add_pts_column(path):
     df = lineups(path)
     total_pts = pd.to_numeric(df["h_pts"], errors="coerce").ffill().fillna(0) + pd.to_numeric(
         df["a_pts"], errors="coerce"
     ).ffill().fillna(0)
-    df["pts_scored"] = total_pts.groupby(df["gameid"]).diff().fillna(0).clip(lower=0, upper=4)
+    df["pts_scored"] = total_pts.groupby(df["gameid"]).diff().fillna(total_pts).clip(lower=0, upper=4)
+
+    is_made = df["base_state"] == "made_shot"
+    is_3pt_text = (
+        clean_text(df["type"]).str.contains(r"\b3pt\b|3-pt", regex=True)
+
+        | clean_text(df["desc"]).str.contains(r"\b3pt\b|3-pt", regex=True)
+    )
+
+    df["base_state"] = np.select(
+        [
+            is_made & ((df["pts_scored"] == 3) | ((df["pts_scored"] != 2) & is_3pt_text)),
+            is_made,
+        ],
+        ["made_3pt", "made_2pt"],
+        default=df["base_state"],
+    )
 
     return df
+
+
 
 def group_and_label(path):
 

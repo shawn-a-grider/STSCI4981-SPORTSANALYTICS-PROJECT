@@ -1,5 +1,7 @@
-pandas
+lspandas
 numpy 
 kagglehub
 pyprojroot
 scikit-learn
+cvxpy
+highspy

@@ -8,3 +8,4 @@ highspy
 scipy
 matplotlib
 seaborn
+joblib

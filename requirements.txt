@@ -5,3 +5,6 @@ pyprojroot
 scikit-learn
 cvxpy
 highspy
+scipy
+matplotlib
+seaborn

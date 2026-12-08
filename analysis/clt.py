@@ -67,17 +67,17 @@ def plot_mcclt_convergence(P_df, reward_dict, title_label="Spurs vs. Thunder"):
     Z = np.linalg.inv(np.eye(k) - P + np.outer(np.ones(k), pi))
     Sigma = np.diag(pi) @ Z + Z.T @ np.diag(pi) - np.diag(pi) - np.outer(pi, pi)
 
-    mu_step = float(pi @ r)                  # Expected margin per transition
-    sigma_step = float(np.sqrt(r.T @ Sigma @ r))  # Asymptotic std dev per transition
+    mu_step = float(pi @ r)             
+    sigma_step = float(np.sqrt(r.T @ Sigma @ r))  
 
-    # Convert to Points per 100 Transitions for easy basketball interpretation
+
     mu_100 = 100.0 * mu_step
     N_grid = np.linspace(15, 2200, 500)
     se_100 = 100.0 * (sigma_step / np.sqrt(N_grid))
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.4))
 
-    # --- Panel 1: O(1/sqrt(N)) Rate Convergence ---
+
     ax1.axhline(mu_100, color="#1f77b4", lw=2, label=f"Stationary Expectation ({mu_100:+.2f} pts/100 trans)")
     ax1.fill_between(N_grid, mu_100 - se_100, mu_100 + se_100, color="#1f77b4", alpha=0.25, label="±1 SE  [O(1/√N)]")
     ax1.fill_between(N_grid, mu_100 - 1.96 * se_100, mu_100 + 1.96 * se_100, color="#1f77b4", alpha=0.10, label="±1.96 SE (95% Band)")
@@ -105,7 +105,6 @@ def plot_mcclt_convergence(P_df, reward_dict, title_label="Spurs vs. Thunder"):
     ax1.grid(True, ls=":", alpha=0.5)
     ax1.legend(loc="upper right", fontsize=8)
 
-    # --- Panel 2: Single-Game Cumulative Score Envelope (N = 1 to 300) ---
     n_game = np.arange(1, 301)
     cum_mean = n_game * mu_step
     cum_se = np.sqrt(n_game) * sigma_step
@@ -126,5 +125,5 @@ def plot_mcclt_convergence(P_df, reward_dict, title_label="Spurs vs. Thunder"):
     plt.savefig("mcclt_convergence.png", dpi=300, bbox_inches="tight")
     plt.show()
 
-# Add directly at the bottom of your script:
+
 plot_mcclt_convergence(P0_df, rewards, title_label="Spurs vs. Thunder")
